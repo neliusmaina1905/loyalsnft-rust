@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>loyals</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>loyals</string>
+			</array>
+		</dict>
+	</array>
+	<key>PRIVY_APP_CLIENT_ID</key>
+	<string>client-WY6aR81pn9aCDuXmCvEXrp8DVrrZK7vxcri5Cu3Sw1Qto</string>
+	<key>PRIVY_APP_ID</key>
+	<string>cmqdpt4sc008u0cjp5iynkask</string>
+	<key>UIAppFonts</key>
+	<array>
+		<string>Rubik-Light.ttf</string>
+		<string>Rubik-Medium.ttf</string>
+		<string>Rubik-Regular.ttf</string>
+		<string>Rubik-SemiBold.ttf</string>
+	</array>
+</dict>
+</plist>

@@ -1,0 +1,7 @@
+use crate::error::{CoreError, CoreResult};
+use crate::metadata::NftMetadata;
+#[derive(Debug, Clone, PartialEq, Eq)] pub enum QueryOp { Eq, Contains, Prefix }
+#[derive(Debug, Clone, PartialEq, Eq)] pub struct QueryTerm { pub field: String, pub op: QueryOp, pub value: String }
+#[derive(Debug, Clone, Default, PartialEq, Eq)] pub struct Query { pub terms: Vec<QueryTerm> }
+pub fn parse_query(input: &str) -> CoreResult<Query> { let mut q=Query::default(); for raw in input.split('&').take(64) { let raw=raw.trim(); if raw.is_empty(){continue;} let (field,op,value)= if let Some((a,b))=raw.split_once("~=") {(a,QueryOp::Contains,b)} else if let Some((a,b))=raw.split_once("^=") {(a,QueryOp::Prefix,b)} else if let Some((a,b))=raw.split_once('=') {(a,QueryOp::Eq,b)} else { return Err(CoreError::QueryError("expected field=value"));}; q.terms.push(QueryTerm{field:field.trim().to_ascii_lowercase(),op,value:value.trim().to_string()}); } Ok(q) }
+pub fn matches_metadata(q:&Query,m:&NftMetadata)->bool{ q.terms.iter().all(|t|{ let actual=match t.field.as_str(){"name"=>m.name.as_str(),"collection"=>m.collection.0.as_str(),"token_id"|"id"=>m.token_id.0.as_str(),"image"=>m.image_uri.as_str(),other=>m.trait_value(other).unwrap_or("")}; match t.op{QueryOp::Eq=>actual.eq_ignore_ascii_case(&t.value),QueryOp::Contains=>actual.to_ascii_lowercase().contains(&t.value.to_ascii_lowercase()),QueryOp::Prefix=>actual.to_ascii_lowercase().starts_with(&t.value.to_ascii_lowercase())}}) }

@@ -1,0 +1,3 @@
+use crate::metadata::NftMetadata; use std::collections::BTreeMap;
+#[derive(Debug,Clone,PartialEq,Eq)] pub enum SyncAction{Insert(String),Update(String),Keep(String),Delete(String)}
+pub fn plan_sync(local:&[NftMetadata],remote:&[NftMetadata])->Vec<SyncAction>{let mut l=BTreeMap::new();let mut r=BTreeMap::new();for x in local{l.insert(x.identity_key(),x.name.clone());}for x in remote{r.insert(x.identity_key(),x.name.clone());}let mut out=Vec::new();for(k,rv)in&r{match l.get(k){None=>out.push(SyncAction::Insert(k.clone())),Some(lv)if lv!=rv=>out.push(SyncAction::Update(k.clone())),Some(_)=>out.push(SyncAction::Keep(k.clone()))}}for k in l.keys(){if !r.contains_key(k){out.push(SyncAction::Delete(k.clone()))}}out}

@@ -1,0 +1,3 @@
+token,seller,chain,status,price,currency,listed_at,expires_at,royalty_bps
+1,0x1111111111111111111111111111111111111111,ethereum,active,1.0,ETH,1,9,500
+2,0x2222222222222222222222222222222222222222,ethereum,sold,3.0,ETH,2,10,500

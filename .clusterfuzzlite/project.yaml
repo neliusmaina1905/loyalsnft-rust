@@ -1,0 +1,14 @@
+language: rust
+main_repo: .
+fuzzing_engines:
+  - libfuzzer
+sanitizers:
+  - address
+  - memory
+  - undefined
+fuzz_targets:
+  - metadata_fuzzer
+  - wallet_feed_fuzzer
+  - marketplace_fuzzer
+  - query_fuzzer
+  - jsonish_fuzzer
